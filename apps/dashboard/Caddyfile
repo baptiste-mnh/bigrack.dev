@@ -1,0 +1,12 @@
+{
+	admin off
+	auto_https off
+}
+
+:3000 {
+	root * /srv
+	encode zstd gzip
+	file_server
+	# Single-page app: unknown paths load index.html
+	try_files {path} /index.html
+}
