@@ -12,6 +12,14 @@
  * limitations under the License.
  */
 
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Quick Start Guide',
+  description:
+    'Get started with BigRack in minutes. Learn how to initialize, create repos, add context, and start managing your AI-assisted development workflow.',
+};
+
 export default function GettingStartedPage() {
   return (
     <>

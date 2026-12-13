@@ -12,6 +12,14 @@
  * limitations under the License.
  */
 
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Core Concepts',
+  description:
+    'Understand BigRack core concepts: MCP protocol, Repos and Projects, persistent business context, planning and decomposition, and vector search with RAG.',
+};
+
 export default function ConceptsPage() {
   return (
     <>

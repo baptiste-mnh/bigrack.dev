@@ -12,6 +12,7 @@
  * limitations under the License.
  */
 
+import type { Metadata } from 'next';
 import { Button } from '@bigrack/shared';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -20,10 +21,53 @@ import { ScrollReveal } from '../components/ScrollReveal';
 import { Navbar } from '../components/Navbar';
 import { BigRackFlow } from '../components/BigRackFlow';
 import { InstallationSteps } from '../components/InstallationSteps';
+import { StructuredData } from '../components/StructuredData';
+
+export const metadata: Metadata = {
+  title: 'Home',
+  description:
+    'BigRack.dev - Kanban + Memory for AI Dev Tools. An MCP server that gives memory to your AI, structured tasks and vectorized context. AI coding made consistent.',
+};
+
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bigrack.dev';
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'BigRack.dev',
+  url: baseUrl,
+  logo: `${baseUrl}/logo.png`,
+  description:
+    'Intelligent Model Context Protocol designed to revolutionize how developers use Claude Code and other AI assistants to create complex projects.',
+  sameAs: ['https://github.com/baptiste-mnh/bigrack.dev'],
+};
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'BigRack',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  description:
+    'An MCP server that gives memory to your AI, structured tasks and vectorized context. AI coding made consistent.',
+  url: baseUrl,
+  author: {
+    '@type': 'Organization',
+    name: 'BigRack.dev',
+  },
+};
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
+      <StructuredData data={organizationSchema} />
+      <StructuredData data={softwareApplicationSchema} />
       <Navbar />
 
       {/* Hero with Flow */}

@@ -41,14 +41,80 @@ const spaceGrotesk = Space_Grotesk({
   variable: '--font-logo',
 });
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bigrack.dev';
+
 export const metadata: Metadata = {
-  title: 'BigRack.dev - Intelligent MCP for Complex Project Development',
+  metadataBase: new URL(baseUrl),
+  title: {
+    default: 'BigRack.dev - Intelligent MCP for Complex Project Development',
+    template: '%s | BigRack.dev',
+  },
   description:
     'Intelligent Model Context Protocol designed to revolutionize how developers use Claude Code and other AI assistants to create complex projects.',
+  keywords: [
+    'MCP',
+    'Model Context Protocol',
+    'AI development',
+    'Claude Code',
+    'Cursor',
+    'task management',
+    'project management',
+    'AI assistant',
+    'vector search',
+    'context management',
+    'kanban',
+    'open source',
+  ],
+  authors: [{ name: 'BigRack.dev' }],
+  creator: 'BigRack.dev',
+  publisher: 'BigRack.dev',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   icons: {
     icon: '/logo.png',
     shortcut: '/logo.png',
     apple: '/logo.png',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: baseUrl,
+    siteName: 'BigRack.dev',
+    title: 'BigRack.dev - Intelligent MCP for Complex Project Development',
+    description:
+      'Intelligent Model Context Protocol designed to revolutionize how developers use Claude Code and other AI assistants to create complex projects.',
+    images: [
+      {
+        url: '/logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'BigRack.dev Logo',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'BigRack.dev - Intelligent MCP for Complex Project Development',
+    description:
+      'Intelligent Model Context Protocol designed to revolutionize how developers use Claude Code and other AI assistants to create complex projects.',
+    images: ['/logo.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  alternates: {
+    canonical: baseUrl,
   },
 };
 

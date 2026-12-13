@@ -12,6 +12,14 @@
  * limitations under the License.
  */
 
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Installation and Configuration',
+  description:
+    'Install BigRack via npm or GitHub. Configure integration with Claude Desktop and Cursor. Set up vector search and initialize your first repo.',
+};
+
 export default function InstallationPage() {
   return (
     <>

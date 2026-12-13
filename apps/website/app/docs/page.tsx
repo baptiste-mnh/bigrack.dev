@@ -12,8 +12,15 @@
  * limitations under the License.
  */
 
+import type { Metadata } from 'next';
 import { Button } from '@bigrack/shared';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'Documentation',
+  description:
+    'Learn about BigRack - an MCP server that extends AI development tools with advanced task management and persistent context capabilities.',
+};
 
 export default function DocsPage() {
   return (
